@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine Surprise</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ffd6e8;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            width: 160px;
+            height: 55px;
+            font-size: 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #2ecc71;
+            color: white;
+        }
+
+        #noBtn {
+            background: #ff4d4d;
+            color: white;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<h1>One Surprise to  You 💖</h1>
+
+<div class="buttons">
+    <button id="noBtn">No ❌</button>
+    <button id="yesBtn" onclick="yesClick()">Yes 💕</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mousedown", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+noBtn.addEventListener("touchstart", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function yesClick() {
+    document.body.innerHTML =
+        "<h1 style='color:red;font-size:36px;'>Happy Valentine ❤️🌹</h1>";
+}
+</script>
+
+</body>
+</html>
